@@ -27,11 +27,17 @@ services:
     environment:
       SOC_DATABASE_URL: postgresql+asyncpg://kognis:${KOGNIS_DB_PASSWORD}@database:5432/kognis
       SOC_ENV: community
+      # This install's own key for encrypting stored secrets (connector and AI keys).
+      SOC_SECRET_KEY: ${KOGNIS_SECRET_KEY:?run Start Kognis to create your settings}
+      # The addresses Kognis answers to. Add this computer's network name or IP here (comma
+      # separated) only if you share Kognis on your network.
+      SOC_ALLOWED_HOSTS: ${KOGNIS_ALLOWED_HOSTS:-localhost,127.0.0.1}
       SOC_SEED_ON_START: "false"
       SOC_INGEST_POLL_INTERVAL_SECONDS: "30"
       SOC_TRIAGE_SWEEP_INTERVAL_SECONDS: "60"
     ports:
-      # Only this computer can open Kognis. Change 127.0.0.1 to 0.0.0.0 to share it on your network.
+      # Only this computer can open Kognis. To share it on your network, first create your admin
+      # account, then change 127.0.0.1 to 0.0.0.0 and set KOGNIS_ALLOWED_HOSTS in the .env file.
       - "127.0.0.1:${KOGNIS_PORT:-8000}:8000"
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/healthz').status==200 else 1)\""]

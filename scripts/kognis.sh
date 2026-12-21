@@ -16,9 +16,9 @@ if ! docker info >/dev/null 2>&1; then
   i=0; until docker info >/dev/null 2>&1; do i=$((i+1)); [ $i -gt 90 ] && fail "Docker Desktop didn't start. Open it yourself, wait for it to say it's running, then try again."; sleep 2; done
 fi
 
+random_key() { LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c 48; }
 if [ ! -f .env ]; then
-  PW=$(LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32)
-  printf 'KOGNIS_DB_PASSWORD=%s\nKOGNIS_PORT=8000\n' "$PW" > .env
+  printf 'KOGNIS_DB_PASSWORD=%s\nKOGNIS_SECRET_KEY=%s\nKOGNIS_PORT=8000\n' "$(random_key)" "$(random_key)" > .env
   chmod 600 .env
 fi
 PORT=$(grep '^KOGNIS_PORT=' .env | cut -d= -f2); PORT=${PORT:-8000}

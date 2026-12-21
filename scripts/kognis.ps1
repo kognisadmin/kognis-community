@@ -23,7 +23,9 @@ if (-not (Test-Path .env)) {
   $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
   $bytes = New-Object byte[] 32; $rng.GetBytes($bytes)
   $pw = -join ($bytes | ForEach-Object { $chars[$_ % $chars.Length] })
-  "KOGNIS_DB_PASSWORD=$pw`nKOGNIS_PORT=8000" | Set-Content -Encoding ascii .env
+  $keyBytes = New-Object byte[] 48; $rng.GetBytes($keyBytes)
+  $key = -join ($keyBytes | ForEach-Object { $chars[$_ % $chars.Length] })
+  "KOGNIS_DB_PASSWORD=$pw`nKOGNIS_SECRET_KEY=$key`nKOGNIS_PORT=8000" | Set-Content -Encoding ascii .env
 }
 $port = ((Get-Content .env | Where-Object { $_ -like 'KOGNIS_PORT=*' }) -split '=')[1]
 if (-not $port) { $port = 8000 }

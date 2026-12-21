@@ -41,7 +41,7 @@ The first start takes a few minutes while Kognis downloads. Then your browser op
 
 ## Good to know
 
-- Kognis only listens on your own computer. Nobody else on your network can reach it unless you change that.
+- Kognis only listens on your own computer. Nobody else on your network can reach it unless you change that. If you do, create your admin account first: until then, whoever opens Kognis first becomes its admin.
 - Docker Desktop is free for personal use, education and small businesses. Larger companies need a [paid Docker plan](https://www.docker.com/pricing/).
 - Need more than Community, such as automatic response, more connectors or support? See [getkognis.com](https://getkognis.com).
 
