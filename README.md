@@ -2,8 +2,6 @@
 
 **Kognis is an AI analyst for your security alerts.** It reads the alerts from your security tools, works out which ones matter, and tells you what to do about them. The Community edition is free and runs on your own computer, so your data never leaves it.
 
-> **Status:** the first Community release is being prepared. The **Download** link below will work as soon as it is published.
-
 ## Install in 3 steps (no technical skills needed)
 
 **1. Install Docker Desktop (free).**
