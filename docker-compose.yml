@@ -35,6 +35,12 @@ services:
       SOC_SEED_ON_START: "false"
       SOC_INGEST_POLL_INTERVAL_SECONDS: "30"
       SOC_TRIAGE_SWEEP_INTERVAL_SECONDS: "60"
+      # Only used for what you agree to on the "Privacy & updates" screen (Settings can change it).
+      # Nothing is sent for an item you leave unticked.
+      SOC_USAGE_REPORT_URL: https://kognis-collector.getkognis.workers.dev/v1/usage
+      SOC_NEWS_SIGNUP_URL: https://kognis-collector.getkognis.workers.dev/v1/news
+      SOC_UPDATE_CHECK_URL: https://getkognis.com/version.json
+      SOC_INSTALL_REPORTING_INTERVAL_SECONDS: "3600"
     extra_hosts:
       # Lets Kognis reach an AI model running on this same computer (e.g. Ollama) at
       # http://host.docker.internal on Mac, Windows and Linux alike.
