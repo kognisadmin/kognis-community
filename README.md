@@ -16,6 +16,8 @@ Go to the [latest release](../../releases/latest) and click **Kognis-Community.z
 
 The first start takes a few minutes while Kognis downloads. Then your browser opens Kognis at **http://localhost:8000**.
 
+**On Linux?** Install Docker Engine with the Compose plugin, unzip Kognis, open a terminal in the Kognis folder and run `sh "Start Kognis.command"`. Stop and update the same way with `Stop Kognis.command` and `Update Kognis.command`.
+
 ## Everyday use
 
 | To... | Double-click |
