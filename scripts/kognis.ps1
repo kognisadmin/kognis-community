@@ -25,7 +25,15 @@ if (-not (Test-Path .env)) {
   $pw = -join ($bytes | ForEach-Object { $chars[$_ % $chars.Length] })
   $keyBytes = New-Object byte[] 48; $rng.GetBytes($keyBytes)
   $key = -join ($keyBytes | ForEach-Object { $chars[$_ % $chars.Length] })
-  "KOGNIS_DB_PASSWORD=$pw`nKOGNIS_SECRET_KEY=$key`nKOGNIS_PORT=8000" | Set-Content -Encoding ascii .env
+  # The first free port from 8000 to 8020, so Kognis doesn't clash with another app on 8000.
+  $free = 8000
+  foreach ($p in 8000..8020) {
+    $listener = $null
+    try { $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $p); $listener.Start(); $free = $p; break }
+    catch { continue }
+    finally { if ($listener) { $listener.Stop() } }
+  }
+  "KOGNIS_DB_PASSWORD=$pw`nKOGNIS_SECRET_KEY=$key`nKOGNIS_PORT=$free" | Set-Content -Encoding ascii .env
 }
 $port = ((Get-Content .env | Where-Object { $_ -like 'KOGNIS_PORT=*' }) -split '=')[1]
 if (-not $port) { $port = 8000 }

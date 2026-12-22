@@ -17,8 +17,16 @@ if ! docker info >/dev/null 2>&1; then
 fi
 
 random_key() { LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c 48; }
+# The first free port from 8000 to 8020, so Kognis doesn't clash with another app on 8000.
+free_port() {
+  p=8000
+  while [ $p -le 8020 ]; do
+    if command -v nc >/dev/null 2>&1 && nc -z 127.0.0.1 $p >/dev/null 2>&1; then p=$((p+1)); else echo $p; return; fi
+  done
+  echo 8000
+}
 if [ ! -f .env ]; then
-  printf 'KOGNIS_DB_PASSWORD=%s\nKOGNIS_SECRET_KEY=%s\nKOGNIS_PORT=8000\n' "$(random_key)" "$(random_key)" > .env
+  printf 'KOGNIS_DB_PASSWORD=%s\nKOGNIS_SECRET_KEY=%s\nKOGNIS_PORT=%s\n' "$(random_key)" "$(random_key)" "$(free_port)" > .env
   chmod 600 .env
 fi
 PORT=$(grep '^KOGNIS_PORT=' .env | cut -d= -f2); PORT=${PORT:-8000}
