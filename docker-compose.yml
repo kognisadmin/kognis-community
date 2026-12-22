@@ -35,6 +35,10 @@ services:
       SOC_SEED_ON_START: "false"
       SOC_INGEST_POLL_INTERVAL_SECONDS: "30"
       SOC_TRIAGE_SWEEP_INTERVAL_SECONDS: "60"
+    extra_hosts:
+      # Lets Kognis reach an AI model running on this same computer (e.g. Ollama) at
+      # http://host.docker.internal on Mac, Windows and Linux alike.
+      - "host.docker.internal:host-gateway"
     ports:
       # Only this computer can open Kognis. To share it on your network, first create your admin
       # account, then change 127.0.0.1 to 0.0.0.0 and set KOGNIS_ALLOWED_HOSTS in the .env file.
