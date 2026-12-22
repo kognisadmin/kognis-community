@@ -40,6 +40,8 @@ services:
       SOC_USAGE_REPORT_URL: https://kognis-collector.getkognis.workers.dev/v1/usage
       SOC_NEWS_SIGNUP_URL: https://kognis-collector.getkognis.workers.dev/v1/news
       SOC_UPDATE_CHECK_URL: https://getkognis.com/version.json
+      # Emails your confirmation code and the welcome email (only when you choose to confirm).
+      SOC_MAIL_RELAY_URL: https://kognis-collector.getkognis.workers.dev/v1/mail
       SOC_INSTALL_REPORTING_INTERVAL_SECONDS: "3600"
     extra_hosts:
       # Lets Kognis reach an AI model running on this same computer (e.g. Ollama) at
